@@ -1,0 +1,79 @@
+{
+  "name": "filecanvas",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint src electron shared vite.config.ts",
+    "typecheck": "tsc -b",
+    "test": "node --experimental-strip-types --test tests/pdfPreviewLayout.test.ts tests/userDataDirectory.test.ts",
+    "preview": "vite preview",
+    "dist:win": "node scripts/buildWindowsInstaller.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.3",
+    "dompurify": "^3.5.0",
+    "lucide-react": "^1.85.0",
+    "mammoth": "^1.13.0",
+    "mermaid": "^12.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-pdf": "^10.5.0",
+    "react-resizable-panels": "^4.27.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-electron": "^1.2.0",
+    "vite-plugin-electron-renderer": "^1.0.0"
+  },
+  "build": {
+    "appId": "com.filecanvas.app",
+    "productName": "FileCanvas",
+    "artifactName": "FileCanvas-Setup-${version}-x64.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!**/.cache/**",
+      "!**/.filecanvas-data/**",
+      "!tests/**",
+      "!src/**",
+      "!shared/**",
+      "!electron/**",
+      "!package-lock.json"
+    ],
+    "win": {
+      "icon": "public/favicon.svg",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FileCanvas"
+    }
+  }
+}
